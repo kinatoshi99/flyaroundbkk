@@ -12,6 +12,14 @@ Chinatown in the rain. And the tools to do the same for another city.
 You need [Node](https://nodejs.org) 20.11 or newer.
 
 ```bash
+git clone --depth 1 https://github.com/pk-code-pk/flyaroundbkk
+```
+
+```bash
+cd flyaroundbkk
+```
+
+```bash
 npm start
 ```
 
