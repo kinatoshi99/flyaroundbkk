@@ -5,6 +5,8 @@ Chinatown in the rain. And the tools to do the same for another city.
 
 **[Fly now: flyaroundbkk.vercel.app](https://flyaroundbkk.vercel.app)**
 
+Like it? [Buy me a coffee](https://buymeacoffee.com/praneelk) ☕
+
 ![A flying tuk-tuk over the Skytrain at Siam in the rain](docs/bangkok.jpg)
 
 ## Run it
