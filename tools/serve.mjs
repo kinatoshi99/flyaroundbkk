@@ -35,7 +35,11 @@ export async function serve({ port = 8000, root = repo, data, city, seen } = {})
       // the leaves are the same everywhere
       return exists(f) || name !== '/data/trees2.webp' ? f : path.join(repo, 'data/trees2.webp');
     }
-    return inside(root, name);
+    const f = inside(root, name);
+    // a picture and the like that js/city.js names may lie beside it
+    return city && !exists(f) && exists(inside(path.dirname(path.resolve(city)), name))
+      ? inside(path.dirname(path.resolve(city)), name)
+      : f;
   };
   const server = http.createServer(async (q, a) => {
     try {

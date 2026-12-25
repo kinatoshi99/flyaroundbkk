@@ -44,7 +44,7 @@ const open = (a, k = 1 / 20) => {
   return o;
 };
 export const ready = (
-  CITY.extras
+  CITY.siam
     ? fetch(new URL('data/hero-ground.json', document.baseURI)).then((r) => (r.ok ? r.json() : null))
     : Promise.resolve(null)
 )

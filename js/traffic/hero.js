@@ -15,7 +15,7 @@ export const heroReady = Promise.race([
 
 // footprints of the modelled buildings, [[x, y], ...] rings in metres
 export const plots = [];
-export const plotsReady = (CITY.extras ? fetch('data/hero.json').then((r) => (r.ok ? r.json() : null)) : Promise.resolve(null))
+export const plotsReady = (CITY.siam ? fetch('data/hero.json').then((r) => (r.ok ? r.json() : null)) : Promise.resolve(null))
   .then((D) => {
     if (!D?.blocks) return;
     for (const b of Object.values(D.blocks).flat()) {

@@ -4,24 +4,14 @@ A landmark is a function that puts solids into a kit, at the building's real pla
 
 ## 1. Find the real outline
 
-```python
-# python lookup.py "freedom tower"      run it from the repository, after the pipeline
-import json, sys, glob
-import numpy as np, pyarrow.parquet as pq, shapely
-from pyproj import Transformer
-work = sorted(glob.glob('.work/*/city.json'))[-1].rsplit('/', 1)[0]   # or name the folder
-C = json.load(open(work + '/city.json'))
-T = Transformer.from_crs(4326, (32700 if C['south'] else 32600) + C['utm'], always_xy=True)
-t = pq.read_table(work + '/building.parquet', columns=['names', 'height', 'num_floors', 'geometry'])
-for i, n in enumerate(t['names'].to_pylist()):
-    if n and sys.argv[1].lower() in (n.get('primary') or '').lower():
-        g = shapely.from_wkb(t['geometry'][i].as_py())
-        g = shapely.transform(g, lambda c: np.stack(T.transform(c[:, 0], c[:, 1]), 1) - C['origin'])
-        print(n['primary'], '| height', t['height'][i].as_py(), '| floors', t['num_floors'][i].as_py())
-        print('  middle', np.round(shapely.get_coordinates(g.centroid)[0], 1), ' outline', np.round(shapely.get_coordinates(g), 1).tolist())
+```bash
+python pipeline/lookup.py "freedom tower"
+python pipeline/lookup.py --near 257 1083 --within 40
 ```
 
-It prints metres east and north of the origin, which is what models use. The outline also gives you the length, the width and the angle.
+It prints metres east and north of the origin, which is what models use. The outline also gives you the length, the width and the angle. Look at
+the building parts too: a tower on a podium often has its height only there. If the map knows a height that cannot be right, look up the real
+one.
 
 ## 2. Two files
 
@@ -60,8 +50,23 @@ const PLOTS = [[215, 1082, 272, 1123]]; // west, south, east, north
 export const cleared = (x, y) => PLOTS.some(([w, s, e, n]) => x > w && x < e && y > s && y < n);
 ```
 
+Things that hang high up, like the lookout of a television tower, always need a model: generated parts cannot start above 63 m.
+
 Every generated building whose middle lies on a cleared plot is left out, and so are trees, lamps and walkers. If a generated one still stands
 inside yours, the plot does not reach its middle; if a neighbour is missing, the plot is too large.
+
+## Bridges
+
+A generated bridge is a deck on a pillar every 34 m. For one that hangs or is held by cables, take that stretch of deck away in `ground.js` and
+bring your own road:
+
+```js
+import { cut } from '../cut.js';
+export const { decked, pieces } = cut((x, y) => /* is this point on the modelled span? */ x > 295 && x < 700 && y > 20 && y < 55);
+```
+
+`js/extras/rotterdam` does this for the Erasmus Bridge: pylon, stays, deck and piers in some sixty lines. The generated deck lies at 7.6 m
+unless the map says otherwise; the ends of yours have to meet it.
 
 ## The kit (`js/build.js`)
 
@@ -82,6 +87,8 @@ Take a picture from the direction people know the building from, and one from cl
 ```bash
 node tools/check.mjs --only desktop --at "250,-1103,230,205,12" --hour 16.5 --data ... --city ...
 ```
+
+(`--at` counts z to the south, so north 1103 is -1103. Each view gets a file of its own in `check/`.)
 
 Compare it with the real one: total height, where the setbacks are, the shape of the top. Proportions and the crown matter far more than detail,
 since the building is mostly seen from the air at 200 m or more. Look again at night. Keep each under some 20,000 triangles.

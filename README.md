@@ -46,6 +46,11 @@ npm start
 **With Claude Code:** open this folder and ask for it: "Make this for Rotterdam". The skill in `.claude/skills/fly-around-city` knows the
 steps, checks the result with its own eyes, and can go on to model the landmarks.
 
+![Rotterdam with the Erasmus Bridge, made with the skill](docs/rotterdam.jpg)
+
+Rotterdam came out of exactly that sentence in a quarter of an hour, Erasmus Bridge included. Its hand-made part is in `js/extras/rotterdam`, a
+good place to see how little it takes.
+
 **Choose a flat city.** The ground has no hills yet: San Francisco or Rio will look wrong.
 
 ## What comes from where

@@ -36,9 +36,11 @@ Each is also a program of its own: `python pipeline/roads.py`. `build.py --from 
 | `export.py` | packs it all into tiles of 5 km | |
 
 The height of a building comes from the first of these that knows it: the map itself, the number of floors, the measurement from space, the
-buildings of the same size around it, a guess from use and footprint. The step says how many of each there were. Many cities in North America
-and Europe have mapped heights for nearly every house; Africa, South and South-East Asia and Latin America are covered from space. Where a
+buildings of the same size around it, a guess from use and footprint. The step says how many of each there were. Many cities in North
+America have mapped heights for nearly every house, in Europe it varies; Africa, South and South-East Asia and Latin America are covered from space. Where a
 city has neither, most of it is a guess and the skyline will be wrong.
+
+To find a place by its name, with its outline, height and position in the city's own metres: `python pipeline/lookup.py "erasmus"`.
 
 `FORMAT.md` describes the finished files. Everything about looks beyond that (landmarks, a tour, parks, taxis) goes into `js/city.js` by hand.
 
@@ -49,6 +51,7 @@ Measured on a machine with 4 processors and a fast line:
 | city | buildings | time | downloads and work files | result |
 | --- | --- | --- | --- | --- |
 | Miami, 10 x 10 km | 36,000 | under 2 minutes | 160 MB | 6 MB |
+| Rotterdam, 10 x 10 km | 109,000 | 4 minutes | 230 MB | 8 MB |
 | Bangkok's north, 5 x 5 km | 47,000 | 2.5 minutes | 110 MB | 7 MB |
 | the same with photographs, 16 cells | 47,000 | 4.5 minutes more | 110 MB | 18 MB |
 

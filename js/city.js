@@ -34,6 +34,7 @@ export const CITY = {
     ],
   },
   extras: 'bangkok', // hand-made parts, a folder in js/extras/, or null
+  siam: true, // data/hero.json and hero-ground.json: the district modelled house by house
   temples: true, // data/temples.json: where the ordinary temples stand
 
   // ---- what the page says ----

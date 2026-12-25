@@ -176,7 +176,7 @@ def run(city):
     area, box = shapely.area(geo), boxes(geo)
     x, y = box[:, 0], box[:, 1]
     w, s, e, n = city.box
-    ok = (area > 11) & ~under & (x >= w) & (x < e) & (y >= s) & (y < n) & (box[:, 3] > 0)
+    ok = (area > 11) & ~under & (cls != "bridge_structure") & (x >= w) & (x < e) & (y >= s) & (y < n) & (box[:, 3] > 0)
     geo, high, floors, foot, cls, sub, area, box = (v[ok] for v in (geo, high, floors, foot, cls, sub, area, box))
     rng = np.random.default_rng(3)
     rd = rng.random(len(geo))
@@ -184,6 +184,7 @@ def run(city):
     mapped = high > 1
     counted = floors > 0
     typo = mapped & counted & (floors > 3) & (high > floors * 6)  # feet for metres, a digit too many
+    typo |= mapped & counted & (floors > 3) & (floors < 60) & (high < floors * 2)  # the height of a door or an awning, not of the house
     mapped &= ~typo
     H = np.where(mapped, high, np.where(counted, floors * FLOOR + 1.2, 0.0))
     known = mapped | counted

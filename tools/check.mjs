@@ -1,7 +1,9 @@
 // Opens the page in Chromium the way a visitor would, on a desktop and on a phone, and fails when something is wrong:
-//   node tools/check.mjs [--data DIR] [--city FILE] [--root DIR] [--url ADDRESS] [--only desktop|phone] [--at "x,z,distance,turn,tilt"]
+//   node tools/check.mjs [--data DIR] [--city FILE] [--root DIR] [--url ADDRESS] [--only desktop|phone] [--at "x,z,distance,turn,tilt,height"]
 //                        [--hour 18.7] [--out DIR] [--timeout 300] [--window]
-//   --at       a picture of one place instead of the opening flight (metres, or longitude and latitude)
+//   --at       a picture of one place instead of the opening flight: x east and z south of the origin in metres (or longitude and
+//              latitude), how far away the camera stands, which way it looks (degrees: 0 north, 90 west, 180 south, 270 east), how steeply down, and the
+//              height above the ground it aims at (0)
 //   --window   opens a real window; quicker where there is a graphics card, and needed where headless Chromium has no WebGL
 // Pictures go to --out (check/ by default).
 import fs from 'node:fs';
@@ -10,7 +12,11 @@ import { parseArgs } from 'node:util';
 import { chromium, devices } from 'playwright';
 import { serve } from './serve.mjs';
 import { root } from './html.mjs';
+// `--at -1107,966,…` reads like another option because of the minus sign: join the two
+const args = process.argv.slice(2);
+for (let i = args.length - 1; i > 0; i--) if (args[i - 1] === '--at') args.splice(i - 1, 2, `--at=${args[i]}`);
 const { values: o } = parseArgs({
+  args,
   options: {
     data: { type: 'string' },
     city: { type: 'string' },
@@ -76,7 +82,7 @@ for (const [name, look] of Object.entries(looks)) {
     const b = o.at ? null : await place(),
       flown = a && b ? Math.hypot(...a.map((v, i) => v - b[i])) : 0,
       stat = await page.evaluate(() => JSON.stringify(B.E.stat)),
-      file = path.join(o.out, `${name}.png`);
+      file = path.join(o.out, `${name}${o.at ? '_' + o.at.replace(/[^\d.-]+/g, '_') + '_' + (o.hour || 15) : ''}.png`);
     await page.screenshot({ path: file, timeout: limit });
     if (!o.at && !(flown > 1)) fail('the tuk-tuk does not fly');
     console.log(`${name}: shown after ${shown} s${o.at ? '' : `, flew ${flown.toFixed(0)} m in 4 s`}, ${file}\n  ${stat}`);
