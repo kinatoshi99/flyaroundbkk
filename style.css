@@ -595,6 +595,31 @@ dialog :focus-visible {
     top: 128px;
   }
 }
+/* Little height, as on a small folding phone that is shut, half a screen, or a phone on its side: the bar is one line that slides under
+   the thumb, with the time of day above it */
+@media (max-height: 620px) and (max-width: 1000px) {
+  #dock {
+    padding-top: 40px;
+  }
+  #bar {
+    flex-wrap: nowrap;
+    margin: 44px calc(-1 * var(--edge)) 0 0; /* to the very edge, where the word cut in two says that there is more. No mask: it would hide #day */
+    padding-right: var(--edge);
+    overflow-x: auto;
+    scrollbar-width: none;
+    pointer-events: auto;
+  }
+  #day {
+    position: absolute; /* of the dock, so it stays put while the line slides */
+    left: var(--edge);
+    right: var(--edge);
+    bottom: 78px;
+  }
+  #sky,
+  #look {
+    flex: none;
+  }
+}
 @media (max-height: 480px) {
   #fact,
   #places {
@@ -602,6 +627,15 @@ dialog :focus-visible {
   }
   #hint {
     bottom: 120px;
+  }
+}
+/* on its side the words of the wings stand in the corner, or they would lie across the tuk-tuk */
+@media (max-height: 480px) and (max-width: 1000px) {
+  #wings {
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+    bottom: 22px;
   }
 }
 @media (prefers-reduced-motion: reduce) {

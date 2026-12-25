@@ -74,7 +74,18 @@ async function boot() {
     E.resize(w, h);
   };
   size();
-  addEventListener('resize', size);
+  // A phone that is being opened or turned, like a window that is dragged, says so many times over, and each time all the pictures
+  // the city is drawn on are made anew: the first and the last are enough, in between the picture is stretched
+  let calm = 0,
+    turned = 0;
+  addEventListener('resize', () => {
+    const now = performance.now();
+    clearTimeout(calm);
+    if (now - turned > 500) size();
+    else calm = setTimeout(size, 160);
+    turned = now;
+    window.B?.gov?.pause(1500);
+  });
   // The ground all the way to the horizon: small pictures to begin with, the sharp ones once the city is on show
   const half = E.Q.photo < 2048 ? 2 : 1,
     soil = (s, size) =>
