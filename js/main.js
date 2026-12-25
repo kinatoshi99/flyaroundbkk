@@ -337,14 +337,16 @@ async function boot() {
 // (LIGHT in shade/common.js). Twice at most, then it is left to the visitor.
 let gone = false;
 // How far visitors get: the public site keeps a few empty files, and its server counts how often each is asked for. Nothing about who.
-let inside = false;
+let inside = false,
+  failed = false;
 const mark = (what) => {
   if (what.startsWith('in-')) inside = true;
   if (self.va) fetch(`mark/${what}.txt`, { keepalive: true, cache: 'no-store' }).catch(() => {});
 };
 if (!still)
   addEventListener('pagehide', () => {
-    if (!inside && !gone) mark(`left-${Math.floor((+/(\d+)%/.exec($('#loadText')?.textContent)?.[1] || 0) / 25) * 25}`);
+    if (!inside && !gone && !failed)
+      mark(!window.B ? 'left-start' : `left-${Math.floor((+/(\d+)%/.exec($('#loadText')?.textContent)?.[1] || 0) / 25) * 25}`);
   });
 const note = (k, v) => {
   try {
@@ -397,7 +399,11 @@ if (LIGHT && !gone) window.va?.('pageview', { path: '/lighter' }); // where visi
 if (!gone)
   boot().catch((e) => {
     console.error(e.stack || e);
-    $('#loadText').textContent = /webgl/i.test(String(e))
-      ? 'This browser has WebGL 2 switched off, which the city needs. Try a recent Chrome, Edge, Firefox or Safari.'
-      : 'Something failed while loading. Reload the page to try again.';
+    failed = true;
+    const card = /webgl/i.test(String(e));
+    mark(card ? 'error-card' : 'error-start');
+    $('#loadText').textContent = card
+      ? 'This browser will not show 3D right now. Close other tabs and tap here to try again, or open the link on a computer.'
+      : 'Something failed while loading. Tap here to try again.';
+    $('#load').addEventListener('click', () => location.reload(), { once: true });
   });

@@ -1812,13 +1812,15 @@ const run = (stage, src) => {
   return src;
 };
 export async function init(canvas, small) {
-  renderer = new THREE.WebGLRenderer({
-    canvas,
-    antialias: false,
-    powerPreference: 'high-performance',
-    stencil: false,
-    depth: false,
-  });
+  // Right after a crash, or with many tabs open, a browser may refuse the first time and agree a moment later
+  for (let i = 0; !renderer; i++)
+    try {
+      const powerPreference = i ? 'default' : 'high-performance';
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: false, powerPreference, stencil: false, depth: false });
+    } catch (e) {
+      if (i === 2) throw e;
+      await new Promise((r) => setTimeout(r, 1500));
+    }
   renderer.autoClear = false;
   renderer.info.autoReset = false;
   renderer.sortObjects = true;
@@ -1843,6 +1845,12 @@ export async function init(canvas, small) {
   );
   initShadows();
   initShafts();
+  // the sky is painted as soon as the light is set, and its program is a big one: wait for it without holding up the graphics card
+  fsMesh.material = skyMat;
+  renderer.setRenderTarget(skyLo);
+  renderer.compile(fsScene, fsCam);
+  renderer.setRenderTarget(null);
+  while (renderer.properties.get(skyMat).currentProgram?.isReady() === false) await new Promise((r) => setTimeout(r, 50));
   setHour(hour);
   P.ao = post(X.AO_FS, {
     tD: v(0),
