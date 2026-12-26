@@ -13,6 +13,7 @@ import * as chatuchak from './chatuchak/index.js';
 import * as aphiwat from './aphiwat/index.js';
 import * as lumphini from './lumphini/index.js';
 import * as yaowarat from './yaowarat/index.js';
+import * as shrewsbury from './shrewsbury/index.js';
 import { hero, raise } from '../hero/index.js';
 import { Kit } from '../hero/kit.js';
 import { guard, from, places } from '../hooks.js';
@@ -31,6 +32,7 @@ export const sites = {
   aphiwat,
   lumphini,
   yaowarat,
+  shrewsbury,
 };
 const gone = new Set(Object.values(sites).flatMap((s) => s.replaces));
 // the full list of always-visible landmarks, with the old models that a site takes over left out

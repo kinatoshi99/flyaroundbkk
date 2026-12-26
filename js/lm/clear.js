@@ -13,7 +13,24 @@ import chatuchak from './chatuchak/clear.js';
 import aphiwat from './aphiwat/clear.js';
 import lumphini from './lumphini/clear.js';
 import yaowarat from './yaowarat/clear.js';
-const L = [arun, palace, pho, oldtown, silom, river, bridges, elephant, asok, stadium, chatuchak, aphiwat, lumphini, yaowarat]
+import shrewsbury from './shrewsbury/clear.js';
+const L = [
+  arun,
+  palace,
+  pho,
+  oldtown,
+  silom,
+  river,
+  bridges,
+  elephant,
+  asok,
+  stadium,
+  chatuchak,
+  aphiwat,
+  lumphini,
+  yaowarat,
+  shrewsbury,
+]
   .flat()
   .map((foot) => {
     const X = foot.map((p) => p[0]),

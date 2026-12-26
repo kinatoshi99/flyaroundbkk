@@ -140,6 +140,10 @@ export const CITY = {
     ['rajamangala', 'Rajamangala Stadium', 'ราชมังคลากีฬาสถาน', 9876, 1264, 16, 360, 60, 18, 18.4, 'The national football stadium, on the evening of a match.', 57],
   ],
   tour: ['wat-arun', 'grand-palace', 'golden-mount', 'rama-viii', 'ananta', 'victory', 'baiyoke', 'siam', 'mahanakhon', 'iconsiam', 'bhumibol'],
+  // the same as in `spots`, for places that search and links know but that get no button and no label
+  more: [
+    ['shrewsbury', 'Shrewsbury International School Bangkok', 'โรงเรียนนานาชาติโชรส์เบอรี กรุงเทพ', -2354, -3854, 8, 330, -56, 33, 10, 'The riverside campus: the white buildings of 2003 and the Innovation Centre of 2021.', 40],
+  ],
   // what the header says in flight: name, local name, east, north, how near one has to come
   passing: [
     ['Pathumwan junction', 'แยกปทุมวัน', 0, 185, 90],

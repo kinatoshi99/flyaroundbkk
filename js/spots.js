@@ -3,6 +3,7 @@
 import { CITY } from './city.js';
 import { START, SUNSET } from './place.js';
 export const SPOTS = CITY.spots || [];
+export const MORE = CITY.more || []; // the same, found by search and by link only: no button and no label
 export const PASSING = CITY.passing || []; // named on the way past: name, local name, east, north, how near
 export const TOUR = CITY.tour ? [...CITY.tour] : [];
 // every place there is for the search: name, local name, east, north, distance to see it from, kind (b t s p d)

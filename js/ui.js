@@ -5,7 +5,7 @@ import { mods } from './mods.js';
 import { Stick } from './controls.js';
 import { CITY } from './city.js';
 import { START, DUSK, localTime } from './place.js';
-import { SPOTS, PASSING, TOUR, places } from './spots.js';
+import { SPOTS, MORE, PASSING, TOUR, places } from './spots.js';
 const $ = (i) => document.getElementById(i),
   R = Math.PI / 180,
   calm = matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -334,7 +334,7 @@ export function ui(C) {
       if (d < 1 && d < best) [best, q] = [d, p];
     }
     if (!q)
-      for (const s of SPOTS) {
+      for (const s of [...SPOTS, ...MORE]) {
         const d = Math.hypot(s[3] - x, -s[4] - z) / (s[0] === CITY.start.spot ? 1 : Math.min(s[6] * 0.7, 420));
         if (d < 1 && d < best) [best, q] = [d, [s[1], s[2]]];
       }
@@ -411,7 +411,10 @@ export function ui(C) {
     const q = $('q').value.trim().toLowerCase();
     res = [];
     if (q) {
-      const all = [...SPOTS.map((s) => [s[1], s[2], s[3], s[4], s[6], 'l', s]), ...list];
+      const all = [
+        ...[...SPOTS, ...MORE].map((s) => [s[1], s[2], s[3], s[4], s[6], 'l', s]),
+        ...list.filter((p) => !MORE.some((s) => s[1] === p[0])),
+      ];
       res = all
         .map((p, i) => {
           const n = p[0].toLowerCase(),
@@ -495,7 +498,7 @@ export function ui(C) {
 
   // ---- landmark links ----
   const fromHash = () => {
-    const s = SPOTS.find((q) => '#' + q[0] === location.hash);
+    const s = [...SPOTS, ...MORE].find((q) => '#' + q[0] === location.hash);
     if (s) {
       endTour();
       visit(s);
@@ -553,7 +556,7 @@ export function ui(C) {
   };
 
   // ---- where the page begins ----
-  const here = SPOTS.find((q) => '#' + q[0] === location.hash),
+  const here = [...SPOTS, ...MORE].find((q) => '#' + q[0] === location.hash),
     first = CITY.start;
   if (here) {
     mark(here);

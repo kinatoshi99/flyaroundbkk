@@ -1,5 +1,6 @@
 // Opens the page as Windows sees it (?win=1) and writes every shader program it makes to a folder, each once: NAME.v, NAME.f and
-// names.txt.   node tools/windows-shaders/collect.mjs DIR [options of tools/serve.mjs]
+// names.txt.   node tools/windows-shaders/collect.mjs DIR [options of tools/serve.mjs] [--spot ID]
+// A landmark's shaders are made when it first comes into view: --spot opens the page at one of the spots of js/city.js.
 import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
@@ -8,7 +9,13 @@ import { chromium } from 'playwright';
 import { serve } from '../serve.mjs';
 const { values: o, positionals } = parseArgs({
     allowPositionals: true,
-    options: { data: { type: 'string' }, city: { type: 'string' }, root: { type: 'string' }, window: { type: 'boolean' } },
+    options: {
+      data: { type: 'string' },
+      city: { type: 'string' },
+      root: { type: 'string' },
+      window: { type: 'boolean' },
+      spot: { type: 'string' },
+    },
   }),
   dir = path.resolve(positionals[0]),
   server = await serve({ ...o, port: 0 }),
@@ -40,7 +47,7 @@ await page.addInitScript(() => {
   wrap('attachShader', (p, s) => parts.set(p, [...(parts.get(p) || []), source.get(s)]));
   wrap('linkProgram', (p) => window.programs.push(parts.get(p)));
 });
-await page.goto(server.url + '?win=1');
+await page.goto(server.url + '?win=1' + (o.spot ? '#' + o.spot : ''));
 await page.waitForFunction(() => document.querySelector('#load.done'), null, { polling: 500 });
 await page.waitForTimeout(3000);
 const all = new Map();
